@@ -8,7 +8,8 @@
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
-    "dev": "react-native bundle-harmony --dev true"
+    "dev": "react-native bundle-harmony --dev true",
+    "codegen:harmony": "react-native codegen-harmony --rnoh-module-path ../MyApplication/entry/src/main/ets --cpp-output-path ../MyApplication/entry/src/main/cpp/generated --project-root-path . --no-safety-check"
   },
   "dependencies": {
     "@react-native-oh/react-native-harmony": "0.77.40",
@@ -38,5 +39,13 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "harmony": {
+    "codegenConfig": {
+      "version": 1,
+      "specPaths": [
+        "src/specs"
+      ]
+    }
   }
 }
