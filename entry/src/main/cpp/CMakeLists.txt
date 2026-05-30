@@ -13,9 +13,18 @@ set(WITH_HITRACE_SYSTRACE 1) # for other CMakeLists.txt files to use
 
 add_subdirectory("${RNOH_CPP_DIR}" ./rn)
 
+file(GLOB GENERATED_CPP_FILES
+    "${RNOH_GENERATED_DIR}/*.cpp"
+)
+
 add_library(rnoh_app SHARED
     "./PackageProvider.cpp"
     "${RNOH_CPP_DIR}/RNOHAppNapiBridge.cpp"
+    ${GENERATED_CPP_FILES}
 )
 
 target_link_libraries(rnoh_app PUBLIC rnoh)
+
+target_include_directories(rnoh_app PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+)
