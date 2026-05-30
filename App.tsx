@@ -175,6 +175,13 @@ function App(): JSX.Element {
           {isHarmony ? '✅ 运行于 HarmonyOS TurboModule' : '🔧 Mock 模式（非 Harmony 平台）'}
         </Text>
 
+        <Text style={styles.subtitle}>
+          运行平台: <Text style={styles.subtitle}>{Platform.OS}</Text>
+        </Text>
+        <Text style={styles.subtitle}>
+          系统版本: <Text style={styles.subtitle}>{Platform.Version}</Text>
+        </Text>
+
         {/* 显示区 */}
         <View style={styles.displayContainer}>
           <Text style={styles.expressionText} numberOfLines={1}>
